@@ -99,16 +99,15 @@
             <div class="banner-slide active" style="background-image: url('etc/PC_banner.png')"></div>
         </div>
         <h1><strong>Software & Tools</strong></h1>
-        <p>Open-source projects and computational tools I've developed</p>
+        <p>Open-source projects and computational tools I've built and contributed to</p>
     </header>
     
     <nav>
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="index.html#publications">Publications</a></li>
-            <li><a href="index.html#Conferences">Conferences</a></li>
+            <li><a href="index.html#talks">Talks &amp; Posters</a></li>
             <li><a href="software.html">Software</a></li>
-            <li><a href="index.html#cv">CV</a></li>
             <li><a href="index.html#contact">Contact</a></li>
         </ul>
     </nav>
@@ -117,45 +116,120 @@
         <a href="index.html" class="back-link">Back to Home</a>
         
         <section>
-            <h2>Software Projects</h2>
-            <p>Here are some of the computational tools and software projects I've developed or contribute to:</p>
-            
+            <h2>My Projects</h2>
+            <p>Open-source tools I've built, mostly for cryo-electron tomography.</p>
             <div class="software-grid">
                 <div class="software-card">
-                    <h3>TomoDRGN</h3>
+                    <h3>JOLT</h3>
                     <div class="description">
-                        Deep learning framework for analyzing structural heterogeneity in cryo-ET sub-tomograms. Originally developed by Barrett Powell, I am currently maintaining the codebase and developing new iterations of the model.
+                        Joint optimization of cryo-ET particle picking and tilt-series alignment. Finds 3D particle positions directly from 2D picks on the tilt images while refining per-tilt alignment, before tomogram reconstruction. Runs on WarpTools projects.
                     </div>
                     <div class="software-links">
-                        <a href="https://github.com/bpowell122/tomodrgn">GitHub</a>
-                        <a href="https://www.nature.com/articles/s41592-024-02210-z">Paper</a>
+                        <a href="https://github.com/jtcarrion/jolt">GitHub</a>
                     </div>
                     <div class="tech-stack">
                         <span class="tech-tag">PyTorch</span>
                         <span class="tech-tag">Cryo-ET</span>
-                        <span class="tech-tag">Protein Dynamics</span>
+                        <span class="tech-tag">Tilt-Series Alignment</span>
                     </div>
                 </div>
 
                 <div class="software-card">
-                    <h3>TomoTools</h3>
+                    <h3>CryoET Tilt Scheme Designer</h3>
                     <div class="description">
-                        A suite of small scripts for streamlining the WarpTools cryo-ET preprocessing workflow. Currently hosted on Git Enterprise and accessible only to @mit.edu users (public version coming soon!)
+                        Browser-based planning tool for subtomogram averaging: give it a target resolution and sample, and it finds the fastest tilt scheme (range, increment, dose) and the microscope time needed, with predicted FSC and Crowther coverage.
                     </div>
                     <div class="software-links">
-                        <a href="https://github.mit.edu/bmp/tomotools">GitHub</a>
+                        <a href="https://jtcarrion.github.io/cryoet-tilt-scheme-designer/">Live Tool</a>
+                        <a href="https://github.com/jtcarrion/cryoet-tilt-scheme-designer">GitHub</a>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Cryo-ET</span>
+                        <span class="tech-tag">Experiment Design</span>
+                    </div>
+                </div>
+
+                <div class="software-card">
+                    <h3>TeamTomo Workflows</h3>
+                    <div class="description">
+                        Notebook and batch workflows built on TeamTomo for going from Warp/M XMLs or raw tilt series to tomograms, including tilt-series alignment and CTF estimation.
+                    </div>
+                    <div class="software-links">
+                        <a href="https://github.com/jtcarrion/teamtomo-workflows">GitHub</a>
                     </div>
                     <div class="tech-stack">
                         <span class="tech-tag">Python</span>
+                        <span class="tech-tag">TeamTomo</span>
                         <span class="tech-tag">Cryo-ET</span>
-                        <span class="tech-tag">Data Visualization</span>
+                    </div>
+                </div>
+
+                <div class="software-card">
+                    <h3>cryoET Claude Skills</h3>
+                    <div class="description">
+                        Claude Code plugin that plans and runs cryo-ET subtomogram averaging end to end, from WarpTools preprocessing through RELION/M refinement, tomoDRGN, and ChimeraX figures, on Slurm clusters or a single workstation.
+                    </div>
+                    <div class="software-links">
+                        <a href="https://github.com/jtcarrion/cryoet-claude-skills">GitHub</a>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">AI Agents</span>
+                        <span class="tech-tag">Cryo-ET</span>
+                        <span class="tech-tag">HPC</span>
+                    </div>
+                </div>
+
+                <div class="software-card">
+                    <h3>warpxmlfile</h3>
+                    <div class="description">
+                        Read and write Warp/M tilt-series XML files in Python with byte-for-byte round trips, in the spirit of starfile and alnfile.
+                    </div>
+                    <div class="software-links">
+                        <a href="https://github.com/jtcarrion/warpxmlfile">GitHub</a>
+                        <a href="https://pypi.org/project/warpxmlfile/">PyPI</a>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">File I/O</span>
+                        <span class="tech-tag">Warp/M</span>
+                    </div>
+                </div>
+
+                <div class="software-card">
+                    <h3>membrain-lite</h3>
+                    <div class="description">
+                        Fast membrane segmentation for cryo-ET tomograms and particle-to-membrane distance distributions. A small 3D U-Net adapted from MemBrain v2 that runs ~20x faster.
+                    </div>
+                    <div class="software-links">
+                        <a href="https://github.com/jtcarrion/membrain-lite">GitHub</a>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">PyTorch</span>
+                        <span class="tech-tag">Segmentation</span>
+                        <span class="tech-tag">Cryo-ET</span>
+                    </div>
+                </div>
+
+                <div class="software-card">
+                    <h3>dog-picker</h3>
+                    <div class="description">
+                        Lightweight Difference-of-Gaussians particle picker for cryo-EM/ET tilt images that writes picks JOLT can read directly. CPU-only.
+                    </div>
+                    <div class="software-links">
+                        <a href="https://github.com/jtcarrion/dog-picker">GitHub</a>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Particle Picking</span>
+                        <span class="tech-tag">Cryo-ET</span>
                     </div>
                 </div>
 
                 <div class="software-card">
                     <h3>CryoJAM</h3>
                     <div class="description">
-                        Generative AI framework that can bypass the process of fitting protein structures into cryo-EM maps, with an emphasis on medium-resolution density maps.
+                        Deep learning framework that automates fitting protein homologs into cryo-EM density maps, with an emphasis on medium-resolution maps.
                     </div>
                     <div class="software-links">
                         <a href="https://github.com/jtcarrion/CryoJAM">GitHub</a>
@@ -167,14 +241,14 @@
                         <span class="tech-tag">Generative AI</span>
                     </div>
                 </div>
-                
+
                 <div class="software-card">
                     <h3>TR-XES Data Processing</h3>
                     <div class="description">
-                        Tools for the processing and visualizaition of time-resolved X-ray emission spectroscopy data at SLAC National Accelerator Laboratory's LCLS Beamline. 
+                        Tools for processing and visualizing time-resolved X-ray emission spectroscopy data from the LCLS beamline at SLAC National Accelerator Laboratory.
                     </div>
                     <div class="software-links">
-                        <a href="https://github.com/jtcarrion/TR-XES-Data-Vizualization">GitHub</a>
+                        <a href="https://github.com/jtcarrion/TR_XES_processing">GitHub</a>
                         <a href="./etc/WPC_XES_poster_v2.pdf">Poster</a>
                     </div>
                     <div class="tech-stack">
@@ -183,52 +257,96 @@
                         <span class="tech-tag">X-ray Spectroscopy</span>
                     </div>
                 </div>
-                
+
+
+            </div>
+        </section>
+
+        <section>
+            <h2>Contributions</h2>
+            <p>Open-source projects I help maintain or have contributed to.</p>
+            <div class="software-grid">
                 <div class="software-card">
-                    <h3>PolypNET</h3>
+                    <h3>tomoDRGN</h3>
                     <div class="description">
-                        Lightweight UNET++ architecture for identifying and segmenting cancerous polyps 
-                        from colonoscopy images with high accuracy.
+                        Deep learning framework for analyzing structural heterogeneity in cryo-ET subtomograms, originally developed by Barrett Powell. I maintain the codebase and am developing new iterations of the model, including multi-GPU fixes and support for WarpTools 2.0 particle stacks.
                     </div>
                     <div class="software-links">
-                        <a href="https://github.com/jtcarrion/PolypNet">GitHub</a>
+                        <a href="https://github.com/bpowell122/tomodrgn">GitHub</a>
+                        <a href="https://www.nature.com/articles/s41592-024-02210-z">Paper</a>
                     </div>
                     <div class="tech-stack">
+                        <span class="tech-tag">Maintainer</span>
                         <span class="tech-tag">PyTorch</span>
-                        <span class="tech-tag">Deep Learning</span>
-                        <span class="tech-tag">Computer Vision</span>
+                        <span class="tech-tag">Cryo-ET</span>
+                    </div>
+                </div>
+
+                <div class="software-card">
+                    <h3>TeamTomo</h3>
+                    <div class="description">
+                        Modular Python packages for cryo-EM/ET. Added a Warp/M tilt-series XML loader to torch-tilt-series and fixed shift accumulation and batching in torch-tiltxcorr.
+                    </div>
+                    <div class="software-links">
+                        <a href="https://github.com/teamtomo/teamtomo">GitHub</a>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Contributor</span>
+                        <span class="tech-tag">PyTorch</span>
+                        <span class="tech-tag">Cryo-ET</span>
+                    </div>
+                </div>
+
+                <div class="software-card">
+                    <h3>starfile</h3>
+                    <div class="description">
+                        STAR file I/O in Python. Fixed CI and writer output for pandas 3.
+                    </div>
+                    <div class="software-links">
+                        <a href="https://github.com/teamtomo/starfile">GitHub</a>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Contributor</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">File I/O</span>
+                    </div>
+                </div>
+
+                <div class="software-card">
+                    <h3>Warp</h3>
+                    <div class="description">
+                        Cryo-EM/ET processing software. Added extraction of raw 2D particle series.
+                    </div>
+                    <div class="software-links">
+                        <a href="https://github.com/warpem/warp">GitHub</a>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Contributor</span>
+                        <span class="tech-tag">C#</span>
+                        <span class="tech-tag">Cryo-ET</span>
                     </div>
                 </div>
             </div>
         </section>
-        
+
         <section>
-            <h2>Collaborations & Contributions</h2>
-            <p>If you're interested in collaborating on a project or have any questions about available software, 
+            <h2>Collaborations</h2>
+            <p>If you're interested in collaborating on a project or have questions about any of these tools,
                 please feel free to reach out and I'll do my best to get back to you!
             </p>
-            <div class="software-card">
-                <h3>Open Source Philosophy</h3>
-                <div class="description">
-                    All my software projects are open-source and available on GitHub. I believe in 
-                    transparency, reproducibility, and community-driven development. Each tool should include 
-                    comprehensive documentation and clear installation instructions. If you have any questions or 
-                    suggestions, please feel free to contact me!
-                </div>
-            </div>
         </section>
 
         <section id="contact">
             <h2>Contact</h2>
             <p>Please feel free to reach out to my email (jcarrion@mit.edu) if you have any questions or would like to chat!<br>
-                Links to my social media accounts: <a href="https://x.com/jacksonnn18">X/Twitter</a> | <a href="https://linkedin.com/in/jackson-carrion-024b16180">LinkedIn</a> | <a href="https://github.com/jtcarrion">GitHub</a> | <a href="https://scholar.google.com/citations?user=rPCQIBkAAAAJ&hl=en&oi=ao">Google Scholar</a> 
+                Links to my social media accounts: <a href="https://linkedin.com/in/jackson-carrion-024b16180">LinkedIn</a> | <a href="https://github.com/jtcarrion">GitHub</a> | <a href="https://scholar.google.com/citations?user=rPCQIBkAAAAJ&hl=en&oi=ao">Google Scholar</a> 
             </p>
         </section>
 
     </main>
     
     <footer>
-        <p>&copy; 2024 Jackson Carrion</p>
+        <p>&copy; 2026 Jackson Carrion</p>
     </footer>
 </body>
 </html> 

@@ -149,10 +149,6 @@ section {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-section:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-}
 
 /* Publication and conference styling */
 .publication, .conference {
@@ -163,8 +159,26 @@ section:hover {
     transition: transform 0.3s ease;
 }
 
-.publication:hover, .conference:hover {
-    transform: translateX(10px);
+/* Publication type tags */
+.pub-tag {
+    display: inline-block;
+    font-size: 0.75em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.1em 0.6em;
+    margin-right: 0.6em;
+    border-radius: 10px;
+    vertical-align: middle;
+    color: #ffffff;
+}
+
+.pub-tag.journal {
+    background: #27ae60;
+}
+
+.pub-tag.preprint {
+    background: #7f8c8d;
 }
 
 /* Enhanced link styling */
@@ -225,5 +239,25 @@ footer {
     
     .publication, .conference {
         background: #34495e;
+    }
+
+    .software-card {
+        background: #34495e !important;
+    }
+
+    .software-card h3 {
+        color: #ffffff !important;
+    }
+
+    .software-card .description, .tech-tag {
+        color: #d0d7de !important;
+    }
+
+    .tech-tag {
+        background: #2c3e50 !important;
+    }
+
+    .tech-stack {
+        border-top-color: #4a6278 !important;
     }
 } 
